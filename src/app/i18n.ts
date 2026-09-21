@@ -94,7 +94,8 @@ const ko = {
         subtitle: "고양이와 함께 떠나는 섬 탐험",
         description:
           "눈을 떠보니 고양이들만 사는 신비로운 섬, 야옹섬! 고양이 동료를 모으고 보물지도 조각을 찾아 숲의 섬부터 궁전섬까지 다섯 개의 섬을 탐험해 보세요.",
-        screenshotAlt: ["고양이들의 집", "고양이들의 방"],
+        titleAlt: "야옹섬탐험대! 타이틀 화면",
+        islands: ["숲의 섬", "얼음섬", "사막섬", "해변섬", "궁전섬"],
       },
     },
   },
@@ -200,7 +201,8 @@ const en: Dictionary = {
         subtitle: "An island adventure with cats",
         description:
           "You wake up on a mysterious island where only cats live. Gather feline companions, collect treasure map pieces and explore five islands, from the Forest Island to the Palace Island.",
-        screenshotAlt: ["The cats' house", "The cats' room"],
+        titleAlt: "Meow Island! title screen",
+        islands: ["Forest Island", "Ice Island", "Desert Island", "Beach Island", "Palace Island"],
       },
     },
   },

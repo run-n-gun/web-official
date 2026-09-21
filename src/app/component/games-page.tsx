@@ -5,7 +5,8 @@ import SiteFooter from "./site-footer";
 import SiteHeader from "./site-header";
 import styles from "./site.module.css";
 
-const meowCats = ["1-1", "1-2", "1-3", "1-5", "1-6", "1-9"];
+const meowIslands = ["forest", "ice", "desert", "beach", "palace"];
+const meowCats = ["clover", "mushroom", "snow", "fish-bread", "pharaoh", "mummy", "pirate", "lifeguard", "princess", "knight"];
 
 const GamesPage: React.FC<{ lang: Lang }> = ({ lang }) => {
   const t = dictionaries[lang].games;
@@ -25,16 +26,20 @@ const GamesPage: React.FC<{ lang: Lang }> = ({ lang }) => {
     {
       key: "meow",
       ...t.list.meow,
-      icon: "/images/cat-llm.png",
+      icon: "/images/games/meow-icon.webp",
       links: [
         { label: "App Store", href: "https://apps.apple.com/app/id6737550124" },
         { label: "Google Play", href: "https://play.google.com/store/apps/details?id=fun.runngun.catllm" },
       ],
       pendingStore: undefined,
-      screenshots: ["room1", "room3"].map((name, index) => ({
-        src: `/images/games/meow-${name}.webp`,
-        alt: t.list.meow.screenshotAlt[index],
-      })),
+      screenshots: [
+        { src: `/images/games/meow-title-${lang}.webp`, alt: t.list.meow.titleAlt, caption: undefined },
+        ...meowIslands.map((island, index) => ({
+          src: `/images/games/meow-island-${island}.webp`,
+          alt: t.list.meow.islands[index],
+          caption: t.list.meow.islands[index],
+        })),
+      ],
     },
   ];
 
@@ -77,23 +82,19 @@ const GamesPage: React.FC<{ lang: Lang }> = ({ lang }) => {
                 )}
               </div>
 
-              <div className={game.key === "meow" ? styles.sceneRow : styles.phoneRow}>
+              <div className={game.key === "meow" ? styles.islandRow : styles.phoneRow}>
                 {game.screenshots.map((shot) => (
-                  <div key={shot.src} className={game.key === "meow" ? styles.sceneShot : styles.phoneShot}>
-                    <Image
-                      src={shot.src}
-                      alt={shot.alt}
-                      fill
-                      sizes={game.key === "meow" ? "(max-width: 960px) 100vw, 560px" : "(max-width: 600px) 60vw, 300px"}
-                    />
-                  </div>
+                  <figure key={shot.src} className={styles.phoneShot}>
+                    <Image src={shot.src} alt={shot.alt} fill sizes="(max-width: 600px) 60vw, 300px" />
+                    {"caption" in shot && shot.caption && <figcaption>{shot.caption}</figcaption>}
+                  </figure>
                 ))}
               </div>
 
               {game.key === "meow" && (
                 <div className={styles.catRow} aria-hidden="true">
                   {meowCats.map((cat) => (
-                    <Image key={cat} src={`/images/games/meow-cat-${cat}.webp`} alt="" width={96} height={92} />
+                    <Image key={cat} src={`/images/games/meow-cat-${cat}.webp`} alt="" width={96} height={82} />
                   ))}
                 </div>
               )}
