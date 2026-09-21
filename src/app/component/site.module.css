@@ -33,7 +33,7 @@
   padding: 14px 20px;
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 24px;
 }
 
 .logo {
@@ -57,6 +57,30 @@
 
 .nav a:hover {
   color: #fff;
+}
+
+.navActive {
+  color: #fff !important;
+}
+
+.langSwitch {
+  display: flex;
+  border: 1px solid #34413b;
+  border-radius: 999px;
+  padding: 2px;
+}
+
+.langSwitch a {
+  color: #7d8a84;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+}
+
+.langSwitch .langActive {
+  background: #fff;
+  color: var(--night);
 }
 
 .headerCta {
@@ -147,13 +171,35 @@
   background: rgba(255, 255, 255, 0.06);
 }
 
+.heroVisual {
+  position: relative;
+  padding-bottom: 72px;
+}
+
+.heroPhoto {
+  position: relative;
+  aspect-ratio: 555 / 665;
+  max-width: 440px;
+  margin-left: auto;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.heroPhoto img {
+  object-fit: cover;
+}
+
 /* Hero console — a recording view of the synced sensor streams */
 
 .console {
-  background: #111714;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: min(360px, 80%);
+  background: rgba(17, 23, 20, 0.94);
   border: 1px solid var(--night-line);
   border-radius: 16px;
-  padding: 18px;
+  padding: 14px 16px;
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
   font-family: var(--font-geist-mono), ui-monospace, monospace;
 }
@@ -165,7 +211,7 @@
   font-size: 12px;
   color: #ff5a5a;
   font-weight: 700;
-  padding-bottom: 14px;
+  padding-bottom: 10px;
   border-bottom: 1px solid var(--night-line);
 }
 
@@ -187,13 +233,13 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 18px 0;
+  gap: 8px;
+  padding: 12px 0 2px;
 }
 
 .stream {
   display: grid;
-  grid-template-columns: 64px 1fr;
+  grid-template-columns: 52px 1fr;
   align-items: center;
   gap: 12px;
 }
@@ -204,7 +250,7 @@
 }
 
 .wave {
-  height: 28px;
+  height: 20px;
   border-radius: 6px;
   background-color: #17201c;
   background-repeat: repeat-x;
@@ -212,7 +258,7 @@
 }
 
 .waveGlove {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='28'%3E%3Cpath d='M0 14 C13 2 22 26 35 14 S56 4 69 14 S91 24 104 14' fill='none' stroke='%2319c26b' stroke-width='2'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='20'%3E%3Cpath d='M0 10 C13 2 22 18 35 10 S56 3 69 10 S91 17 104 10' fill='none' stroke='%2319c26b' stroke-width='2'/%3E%3C/svg%3E");
 }
 
 .waveFrames {
@@ -221,13 +267,13 @@
     rgba(25, 194, 107, 0.55) 0 22px,
     transparent 22px 26px
   );
-  background-size: 104px 16px;
+  background-size: 104px 12px;
   background-position: 0 center;
 }
 
 .waveDots {
   background-image: radial-gradient(circle, #19c26b 2.5px, transparent 3px);
-  background-size: 26px 28px;
+  background-size: 26px 20px;
 }
 
 .playhead {
@@ -238,13 +284,6 @@
   width: 2px;
   background: #fff;
   box-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
-}
-
-.consoleFooter {
-  font-size: 11px;
-  color: #7d8a84;
-  padding-top: 14px;
-  border-top: 1px solid var(--night-line);
 }
 
 @keyframes scroll {
@@ -321,8 +360,44 @@
   max-width: 40em;
 }
 
-.componentGrid {
+.gallery {
   margin-top: 48px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 16px;
+  height: 560px;
+}
+
+.galleryItem {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--paper-muted);
+}
+
+.galleryMain {
+  grid-row: span 2;
+}
+
+.galleryItem img {
+  object-fit: cover;
+}
+
+.galleryItem figcaption {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  background: rgba(11, 15, 13, 0.75);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 999px;
+}
+
+.componentGrid {
+  margin-top: 16px;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 16px;
@@ -436,13 +511,21 @@
 /* Quote */
 
 .quote {
+  position: relative;
+  overflow: hidden;
   background: var(--night);
   color: #fff;
-  padding: 88px 20px;
+  padding: 120px 20px;
   text-align: center;
 }
 
+.quoteImage {
+  object-fit: cover;
+  opacity: 0.3;
+}
+
 .quote p {
+  position: relative;
   font-size: clamp(26px, 4vw, 44px);
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -463,44 +546,105 @@
   color: var(--game);
 }
 
-.gameGrid {
-  margin-top: 48px;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
+.gamesHero {
+  padding: 88px 20px 24px;
 }
 
-.gameCard {
+.gameSection {
+  padding: 56px 20px 88px;
+}
+
+.gameSectionMeow {
+  background: #f1f8fd;
+}
+
+.gameIntro {
   display: flex;
+  align-items: center;
   gap: 20px;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: 24px;
 }
 
-.gameImage {
+.gameIcon {
   position: relative;
-  flex: 0 0 120px;
-  height: 120px;
+  flex: 0 0 112px;
+  height: 112px;
   border-radius: 26px;
   overflow: hidden;
-  background: var(--paper-muted);
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
 }
 
-.gameImage img {
+.gameIcon img {
   object-fit: cover;
 }
 
-.gameBody h3 {
-  font-size: 19px;
-  font-weight: 700;
+.gameTitle {
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
-.gameBody p {
-  margin-top: 8px;
+.gameSubtitle {
+  margin-top: 6px;
   color: var(--ink-soft);
-  font-size: 14px;
-  line-height: 1.65;
+  font-size: 15px;
+}
+
+.gameDescription {
+  margin-top: 24px;
+  color: var(--ink-soft);
+  font-size: 16px;
+  line-height: 1.75;
+  max-width: 40em;
+}
+
+.phoneRow,
+.sceneRow {
+  margin-top: 40px;
+  display: grid;
+  gap: 16px;
+}
+
+.phoneRow {
+  grid-template-columns: repeat(3, minmax(0, 260px));
+}
+
+.sceneRow {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.phoneShot,
+.sceneShot {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+}
+
+.phoneShot {
+  aspect-ratio: 1080 / 1920;
+  border-radius: 24px;
+}
+
+.sceneShot {
+  aspect-ratio: 2436 / 1125;
+  border-radius: 16px;
+}
+
+.phoneShot img,
+.sceneShot img {
+  object-fit: cover;
+}
+
+.catRow {
+  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.catRow img {
+  width: 72px;
+  height: auto;
 }
 
 .storeLinks {
@@ -612,18 +756,28 @@
   }
 
   .useCases,
-  .gameGrid {
+  .sceneRow {
     grid-template-columns: 1fr;
+  }
+
+  .heroPhoto {
+    margin: 0 auto;
+  }
+
+  .heroVisual {
+    max-width: 440px;
+    width: 100%;
+    margin: 0 auto;
   }
 }
 
 @media (max-width: 600px) {
   .nav {
-    display: none;
+    gap: 14px;
   }
 
-  .headerInner {
-    justify-content: space-between;
+  .nav a {
+    font-size: 13px;
   }
 
   .section {
@@ -635,14 +789,47 @@
     grid-template-columns: 1fr;
   }
 
-  .gameCard {
-    flex-direction: column;
+  .headerInner {
+    gap: 12px;
   }
 
-  .gameImage {
-    flex-basis: auto;
-    width: 96px;
-    height: 96px;
-    border-radius: 22px;
+  .logo {
+    margin-right: auto;
+  }
+
+  .headerCta {
+    display: none;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    height: auto;
+  }
+
+  .galleryMain {
+    grid-row: auto;
+    aspect-ratio: 485 / 665;
+  }
+
+  .galleryItem:not(.galleryMain) {
+    aspect-ratio: 16 / 9;
+  }
+
+  .phoneRow {
+    grid-template-columns: repeat(3, 70%);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 8px;
+  }
+
+  .phoneShot {
+    scroll-snap-align: start;
+  }
+
+  .gameIcon {
+    flex-basis: 84px;
+    height: 84px;
+    border-radius: 20px;
   }
 }
