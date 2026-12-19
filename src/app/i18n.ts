@@ -101,8 +101,11 @@ const ko = {
   },
   footer: {
     company: "(주)런앤건",
-    address: "서울특별시 강남구 봉은사로 51길 3-3",
+    // ([김민석] 12/19 "홈페이지 반영해줘도 돼") 주소에 301호, 통신판매업 신고번호
+    // address: "서울특별시 강남구 봉은사로 51길 3-3",
+    address: "서울특별시 강남구 봉은사로51길 3-3, 301호",
     businessNumber: "사업자등록번호: 144-88-03168",
+    mailOrderNumber: "통신판매업 신고번호: 제2025-서울강남-02557호",
     email: "이메일",
     ceo: "대표: 김민석",
     terms: "이용약관",
@@ -208,8 +211,11 @@ const en: Dictionary = {
   },
   footer: {
     company: "Run&Gun Inc.",
-    address: "3-3, Bongeunsa-ro 51-gil, Gangnam-gu, Seoul, Republic of Korea",
+    // ([김민석] 12/19 "홈페이지 반영해줘도 돼") 주소에 301호, 통신판매업 신고번호
+    // address: "3-3, Bongeunsa-ro 51-gil, Gangnam-gu, Seoul, Republic of Korea",
+    address: "#301, 3-3, Bongeunsa-ro 51-gil, Gangnam-gu, Seoul, Republic of Korea",
     businessNumber: "Business Registration No. 144-88-03168",
+    mailOrderNumber: "Mail-order Business Report No. 2025-Seoul Gangnam-02557",
     email: "Email",
     ceo: "CEO: Minseok Kim",
     terms: "Terms of Use",

@@ -12,6 +12,8 @@ const SiteFooter: React.FC<{ lang: Lang }> = ({ lang }) => {
           <h3>{t.company}</h3>
           <p>{t.address}</p>
           <p>{t.businessNumber}</p>
+          {/* ([김민석] 12/19 "홈페이지 반영해줘도 돼") */}
+          <p>{t.mailOrderNumber}</p>
           <p>
             {t.email}: {CONTACT_EMAIL}
           </p>
